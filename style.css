@@ -1,0 +1,422 @@
+/* ===== リセット & ベース ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --pink:       #f8a5c2;
+  --pink-light: #fde8f0;
+  --pink-mid:   #f48fb1;
+  --purple:     #ce93d8;
+  --purple-light: #f3e5f5;
+  --purple-mid: #ab47bc;
+  --blue:       #81d4fa;
+  --blue-light: #e1f5fe;
+  --blue-mid:   #29b6f6;
+  --green:      #66bb6a;
+  --green-light:#e8f5e9;
+  --red:        #ef5350;
+  --red-light:  #ffebee;
+  --yellow:     #ffca28;
+  --white:      #ffffff;
+  --gray-100:   #fafafa;
+  --gray-200:   #f5f5f5;
+  --gray-300:   #e0e0e0;
+  --gray-600:   #757575;
+  --gray-800:   #424242;
+  --text:       #3d2b4a;
+  --radius:     12px;
+  --shadow:     0 4px 16px rgba(0,0,0,0.10);
+  --shadow-sm:  0 2px 8px rgba(0,0,0,0.07);
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+  background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 50%, #e1f5fe 100%);
+  min-height: 100vh;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ===== ヘッダー ===== */
+header {
+  background: linear-gradient(135deg, var(--pink-mid), var(--purple-mid));
+  color: white;
+  text-align: center;
+  padding: 28px 20px 24px;
+  box-shadow: 0 4px 20px rgba(171,71,188,0.25);
+}
+
+header h1 {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  margin-bottom: 6px;
+}
+
+header p {
+  font-size: clamp(0.82rem, 2.5vw, 0.95rem);
+  opacity: 0.92;
+}
+
+/* ===== メインレイアウト ===== */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* ===== プリセットボタン ===== */
+.preset-section {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.preset-section h2 {
+  font-size: 0.9rem;
+  color: var(--gray-600);
+  margin-bottom: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.preset-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-preset {
+  padding: 8px 16px;
+  border: 2px solid var(--purple);
+  background: var(--purple-light);
+  color: var(--purple-mid);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-preset:hover, .btn-preset:active {
+  background: var(--purple);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(171,71,188,0.3);
+}
+
+/* ===== 入力セクション ===== */
+.input-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+  border-top: 4px solid var(--pink);
+}
+
+.input-card:nth-child(2) { border-top-color: var(--purple); }
+.input-card:nth-child(3) { border-top-color: var(--blue-mid); }
+.input-card:nth-child(4) { border-top-color: var(--pink-mid); }
+
+.input-card h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-icon {
+  font-size: 1.2rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 500px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--gray-300);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: var(--gray-100);
+  color: var(--text);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(171,71,188,0.12);
+  background: white;
+}
+
+.unit-note {
+  font-size: 0.76rem;
+  color: var(--purple-mid);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* ===== 結果セクション ===== */
+.result-section {
+  margin-top: 24px;
+}
+
+.result-main {
+  background: linear-gradient(135deg, var(--purple-light), var(--pink-light));
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  border: 2px solid var(--purple);
+}
+
+.result-main h2 {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--purple-mid);
+  margin-bottom: 20px;
+  letter-spacing: 0.05em;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 540px) {
+  .result-grid { grid-template-columns: 1fr; }
+}
+
+.result-item {
+  background: white;
+  border-radius: 10px;
+  padding: 16px 12px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.result-item .label {
+  font-size: 0.78rem;
+  color: var(--gray-600);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.result-item .value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--purple-mid);
+  line-height: 1.2;
+}
+
+.result-item .sub {
+  font-size: 0.76rem;
+  color: var(--gray-600);
+  margin-top: 4px;
+}
+
+/* 損益分岐点は特別に大きく */
+.result-item.bep {
+  grid-column: span 1;
+  background: linear-gradient(135deg, var(--purple-mid), var(--pink-mid));
+  color: white;
+}
+
+.result-item.bep .label {
+  color: rgba(255,255,255,0.85);
+}
+
+.result-item.bep .value {
+  font-size: 2rem;
+  color: white;
+}
+
+.result-item.bep .sub {
+  color: rgba(255,255,255,0.8);
+}
+
+/* ===== シミュレーションテーブル ===== */
+.sim-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sim-card h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  min-width: 320px;
+}
+
+thead tr {
+  background: linear-gradient(90deg, var(--purple-mid), var(--pink-mid));
+  color: white;
+}
+
+thead th {
+  padding: 10px 12px;
+  text-align: right;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+thead th:first-child { text-align: left; }
+
+tbody tr {
+  border-bottom: 1px solid var(--gray-200);
+  transition: background 0.15s;
+}
+
+tbody tr:hover { background: var(--gray-100); }
+
+tbody td {
+  padding: 10px 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+tbody td:first-child { text-align: left; }
+
+/* BEP行 */
+tbody tr.row-bep {
+  background: linear-gradient(90deg, var(--purple-light), var(--pink-light));
+  font-weight: 700;
+}
+
+tbody tr.row-bep td { color: var(--purple-mid); }
+
+/* 利益の色 */
+.profit { color: var(--green); font-weight: 700; }
+.loss   { color: var(--red);   font-weight: 700; }
+.zero   { color: var(--purple-mid); font-weight: 700; }
+
+/* ===== アドバイス欄 ===== */
+.advice-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+  border-left: 5px solid var(--yellow);
+}
+
+.advice-card h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+
+.advice-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.advice-list li {
+  background: var(--gray-100);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.advice-list li .badge {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: white;
+  margin-top: 1px;
+}
+
+.badge-warn  { background: var(--red); }
+.badge-ok    { background: var(--green); }
+.badge-info  { background: var(--blue-mid); }
+
+/* ===== 初期状態のプレースホルダー ===== */
+.placeholder {
+  text-align: center;
+  color: var(--gray-600);
+  padding: 32px 20px;
+  font-size: 0.95rem;
+}
+
+.placeholder .emoji { font-size: 2.5rem; display: block; margin-bottom: 10px; }
+
+/* ===== フッター ===== */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--gray-600);
+  font-size: 0.8rem;
+}
+
+footer a {
+  color: var(--purple-mid);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer a:hover { text-decoration: underline; }
+
+/* ===== ユーティリティ ===== */
+.mt-4 { margin-top: 4px; }
+.hidden { display: none; }

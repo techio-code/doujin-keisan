@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>同人誌損益分岐点計算ツール | 何部売れば黒字？を即計算</title>
+  <meta name="description" content="コミケ・同人即売会に参加する同人作家向けの損益分岐点計算ツール。印刷費・参加費・交通費を入力するだけで「何部売れば黒字になるか」が即座にわかります。完全無料・登録不要・スマホ対応。">
+  <meta name="keywords" content="同人誌, 損益分岐点, 計算, コミケ, 同人即売会, 印刷費, 参加費, 黒字">
+  <meta name="author" content="チームてちお">
+
+  <!-- OGP -->
+  <meta property="og:title" content="同人誌損益分岐点計算ツール | 何部売れば黒字？">
+  <meta property="og:description" content="印刷費・参加費・交通費を入力するだけで損益分岐点を即計算。コミケ・即売会参加者向け無料ツール。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://techio-code.github.io/doujin-keisan/">
+  <meta property="og:image" content="https://techio-code.github.io/doujin-keisan/ogp.png">
+  <meta property="og:site_name" content="チームてちお">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@techio_code">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <h1>同人誌 損益分岐点 計算ツール</h1>
+    <p>何部売れば黒字になるか、即計算！ 完全無料・登録不要</p>
+  </header>
+
+  <div class="container">
+
+    <!-- プリセット -->
+    <div class="preset-section">
+      <h2>プリセットから入力</h2>
+      <div class="preset-buttons">
+        <button class="btn-preset" data-preset="comiket_trip">コミケ（遠征あり）</button>
+        <button class="btn-preset" data-preset="comiket_day">コミケ（日帰り）</button>
+        <button class="btn-preset" data-preset="local">地方即売会</button>
+      </div>
+    </div>
+
+    <!-- 入力：印刷コスト -->
+    <div class="input-card">
+      <h2><span class="section-icon">📚</span>印刷コスト</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="printQty">印刷部数（冊 / 個）</label>
+          <input type="number" id="printQty" placeholder="例：100" min="0">
+        </div>
+        <div class="form-group">
+          <label for="printCost">印刷費合計（円）</label>
+          <input type="number" id="printCost" placeholder="例：30000" min="0">
+          <span class="unit-note" id="unitPrint"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 入力：イベント参加費 -->
+    <div class="input-card">
+      <h2><span class="section-icon">🎪</span>イベント参加費</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="circleFee">サークル参加費（円）</label>
+          <input type="number" id="circleFee" placeholder="例：12000" min="0">
+          <span class="unit-note">コミケ = 12,000円</span>
+        </div>
+        <div class="form-group">
+          <label for="delivery">搬入・搬出費（宅配など）（円）</label>
+          <input type="number" id="delivery" placeholder="例：3000" min="0">
+        </div>
+      </div>
+    </div>
+
+    <!-- 入力：交通費・宿泊費 -->
+    <div class="input-card">
+      <h2><span class="section-icon">🚃</span>交通費・宿泊費</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="transport">交通費（円）</label>
+          <input type="number" id="transport" placeholder="例：5000" min="0">
+        </div>
+        <div class="form-group">
+          <label for="hotel">宿泊費（円）</label>
+          <input type="number" id="hotel" placeholder="日帰りなら 0" min="0">
+        </div>
+      </div>
+    </div>
+
+    <!-- 入力：販売設定 -->
+    <div class="input-card">
+      <h2><span class="section-icon">💰</span>販売設定</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="salePrice">販売価格（円 / 冊）</label>
+          <input type="number" id="salePrice" placeholder="例：1000" min="0">
+        </div>
+        <div class="form-group">
+          <label for="commission">委託販売手数料（%）</label>
+          <input type="number" id="commission" placeholder="0（直接販売）or 30（BOOTH）" min="0" max="100">
+          <span class="unit-note">0 = 直接販売のみ／BOOTH = 30%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 初期プレースホルダー -->
+    <div id="placeholder" class="placeholder">
+      <span class="emoji">🧮</span>
+      上の項目を入力すると、ここに計算結果が表示されます
+    </div>
+
+    <!-- 計算結果 -->
+    <div id="resultSection" class="result-section hidden">
+
+      <!-- メイン結果 -->
+      <div class="result-main">
+        <h2>計算結果</h2>
+        <div class="result-grid">
+          <div class="result-item">
+            <div class="label">総コスト</div>
+            <div class="value" id="totalCost">—</div>
+          </div>
+          <div class="result-item bep">
+            <div class="label">損益分岐点</div>
+            <div class="value" id="bepValue">—</div>
+            <div class="sub" id="bepRatio"></div>
+          </div>
+          <div class="result-item">
+            <div class="label">推奨販売価格（目安）</div>
+            <div class="value" id="recPrice">—</div>
+            <div class="sub">原価×2倍が目安</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- シミュレーションテーブル -->
+      <div class="sim-card">
+        <h2>詳細シミュレーション</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>販売部数</th>
+                <th>売上</th>
+                <th>手数料後の売上</th>
+                <th>利益 / 損失</th>
+              </tr>
+            </thead>
+            <tbody id="simTbody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- アドバイス -->
+      <div class="advice-card">
+        <h2>アドバイス</h2>
+        <ul class="advice-list" id="adviceList">
+        </ul>
+      </div>
+
+    </div><!-- /resultSection -->
+
+  </div><!-- /container -->
+
+  <footer>
+    <p>
+      made by <a href="https://techio-code.github.io/techio-portfolio/" target="_blank" rel="noopener">チームてちお</a>
+      &nbsp;|&nbsp;
+      <a href="https://note.com/techio_note" target="_blank" rel="noopener">note</a>
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
